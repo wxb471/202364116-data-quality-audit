@@ -261,8 +261,25 @@ docx_path = OUT / f"{FNAME}.docx"
 doc.save(docx_path)
 
 # ---------------------------------------------------------------- PDF
-pdfmetrics.registerFont(TTFont("MSYH", r"C:\Windows\Fonts\msyh.ttc", subfontIndex=0))
-pdfmetrics.registerFont(TTFont("SIMHEI", r"C:\Windows\Fonts\simhei.ttf"))
+# 中文字体运行时发现，避免硬编码绝对路径；找不到时回退到内置CID中文字体
+from matplotlib import font_manager as fm
+
+
+def register_cjk(alias: str, family: str) -> None:
+    try:
+        path = fm.findfont(fm.FontProperties(family=family), fallback_to_default=False)
+        if path.lower().endswith(".ttc"):
+            pdfmetrics.registerFont(TTFont(alias, path, subfontIndex=0))
+        else:
+            pdfmetrics.registerFont(TTFont(alias, path))
+    except Exception:
+        from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+        pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
+        pdfmetrics.registerFont(TTFont(alias, fm.findfont(fm.FontProperties(family="sans-serif"))))
+
+
+register_cjk("MSYH", "Microsoft YaHei")
+register_cjk("SIMHEI", "SimHei")
 styles = getSampleStyleSheet()
 cn = ParagraphStyle("cn", parent=styles["BodyText"], fontName="MSYH", fontSize=10.5,
                     leading=17, alignment=TA_JUSTIFY, spaceAfter=6, firstLineIndent=21)
