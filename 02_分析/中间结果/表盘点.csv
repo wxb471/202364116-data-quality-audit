@@ -1,4 +1,4 @@
-﻿表名,行数,列数,粒度,候选主键,主键重复行数,主键空值行数,候选键唯一,来源系统,判断依据
-products.csv,400,8,一行一个SKU,product_id,0,0,是,商品中心,抽样核对同一键的多行内容；订单号可重复但行号不同，故采用组合键
-customers.csv,2500,9,一行一个客户,customer_id,0,0,是,CRM,抽样核对同一键的多行内容；订单号可重复但行号不同，故采用组合键
-orders.csv,25997,14,一行一个订单行,order_id+line_no,250,0,否,交易系统,抽样核对同一键的多行内容；订单号可重复但行号不同，故采用组合键
+﻿表名,行数,列数,粒度,候选主键,关联字段,主键重复行数,主键空值行数,候选键唯一,来源系统,判断依据
+products.csv,400,8,一行一个SKU,product_id,orders.product_id → product_id（被引用）,0,0,是,商品中心,product_id 400行无重复；抽样P0184在商品表可定位；orders中515行商品号无对应商品（孤儿，规则R12），关联方向与孤儿均已复算
+customers.csv,2500,9,一行一个客户,customer_id,orders.customer_id → customer_id（被引用）,0,0,是,CRM,customer_id 2500行无重复；抽样核对客户号可定位；orders中277行客户号无对应客户（孤儿，规则R11），关联方向与孤儿均已复算
+orders.csv,25997,14,一行一个订单行,order_id+line_no,customer_id → customers；product_id → products,250,0,否,交易系统,"order_id仅18,000个唯一值而订单行25,997行；抽样同号不同行号对应不同商品，故取组合键；组合键重复250组/500行全字段一致，属重复导入"
