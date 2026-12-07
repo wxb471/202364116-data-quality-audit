@@ -1,0 +1,6 @@
+﻿源表,源字段,目标表,目标字段,基数,v1,v2
+CRM,customer_id,orders,customer_id,1:N,有,有
+商品中心,product_id,orders,product_id,1:N,有,有
+交易系统,order_id+line_no,refunds,order_id+line_no,1:0..N,无,新增
+CRM,customer_id,customers_v2,customer_id,1:1,无,新增
+运营部,channel_map.旧值,orders.channel,标准渠道,N:1,无,新增
