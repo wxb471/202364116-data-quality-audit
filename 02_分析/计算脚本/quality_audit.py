@@ -71,22 +71,30 @@ channel_map = read("channel_map.csv")
 map_dict = dict(zip(channel_map["旧值"].str.strip(), channel_map["新值"].str.strip()))
 
 profile_rows = []
-for name, df, grain, key, sysname in [
-    ("products.csv", products, "一行一个SKU", "product_id", "商品中心"),
-    ("customers.csv", customers, "一行一个客户", "customer_id", "CRM"),
-    ("orders.csv", orders, "一行一个订单行", "order_id+line_no", "交易系统"),
-]:
+# 表名→(粒度, 候选主键, 关联字段, 判断依据)。关联与判断依据均来自数据验证而非字段名推测。
+profile_meta = [
+    ("products.csv", products, "一行一个SKU", "product_id", "orders.product_id → product_id（被引用）",
+     "product_id 400行无重复；抽样P0184在商品表可定位；orders中515行商品号无对应商品（孤儿，规则R12），关联方向与孤儿均已复算", "商品中心"),
+    ("customers.csv", customers, "一行一个客户", "customer_id", "orders.customer_id → customer_id（被引用）",
+     "customer_id 2500行无重复；抽样核对客户号可定位；orders中277行客户号无对应客户（孤儿，规则R11），关联方向与孤儿均已复算", "CRM"),
+    ("orders.csv", orders, "一行一个订单行", "order_id+line_no", "customer_id → customers；product_id → products",
+     "order_id仅18,000个唯一值而订单行25,997行；抽样同号不同行号对应不同商品，故取组合键；组合键重复250组/500行全字段一致，属重复导入", "交易系统"),
+]
+for name, df, grain, key, link, why, sysname in profile_meta:
     keys = key.split("+")
     dup = int(df.duplicated(keys).sum())
     miss = int(df[keys].apply(lambda c: c.str.strip().eq("")).any(axis=1).sum())
     profile_rows.append({
         "表名": name, "行数": len(df), "列数": df.shape[1], "粒度": grain,
-        "候选主键": key, "主键重复行数": dup, "主键空值行数": miss,
+        "候选主键": key, "关联字段": link, "主键重复行数": dup, "主键空值行数": miss,
         "候选键唯一": "是" if dup == 0 and miss == 0 else "否",
         "来源系统": sysname,
-        "判断依据": "抽样核对同一键的多行内容；订单号可重复但行号不同，故采用组合键",
+        "判断依据": why,
     })
-save_csv(pd.DataFrame(profile_rows), MID / "表盘点.csv")
+_profile_df = pd.DataFrame(profile_rows)
+save_csv(_profile_df, MID / "表盘点.csv")
+# 按题目S1验收要求导出独立清单（表名—粒度—候选主键—关联字段—判断依据）
+save_csv(_profile_df[["表名", "粒度", "候选主键", "关联字段", "判断依据"]], ROOT / "02_分析" / "表粒度与关联清单.csv")
 
 missing_rows = []
 for name, df in [("products", products), ("customers", customers), ("orders", orders),
