@@ -1,0 +1,22 @@
+﻿表名,字段,原始取值,去除首尾空格,行数
+orders,channel,'线上','线上',10351
+orders,channel,'线下','线下',7404
+orders,channel,'小程序','小程序',5427
+orders,channel,'电商','电商',1228
+orders,channel,'线上商城','线上商城',809
+orders,channel,'小程序 ','小程序',514
+orders,channel,'OFFLINE','OFFLINE',264
+orders,order_status,'已完成','已完成',21266
+orders,order_status,'已退款','已退款',2030
+orders,order_status,'待支付','待支付',1375
+orders,order_status,'已取消','已取消',1326
+customers,gender,'女','女',1244
+customers,gender,'男','男',1214
+customers,gender,'未知','未知',42
+customers,member_level,'金卡','金卡',639
+customers,member_level,'铂金','铂金',632
+customers,member_level,'普通','普通',624
+customers,member_level,'银卡','银卡',605
+products,status,'在售','在售',322
+products,status,'停售','停售',44
+products,status,'缺货','缺货',34
