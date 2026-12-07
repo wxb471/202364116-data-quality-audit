@@ -71,7 +71,7 @@ function tbl(el,rows,cols){document.getElementById(el).innerHTML='<thead><tr>'+c
 function init(){const S=D.summary,K=S.核心指标;
  const cs=[['订单表记录数',S.行数.orders],['客户表记录数',S.行数.customers],['商品表记录数',S.行数.products],['规则总数','14+3'],['v1总体质量分',S.质量分.v1],['v2总体质量分',S.质量分.v2],['成本金额空值',K.成本金额空值],['孤儿客户记录',K.孤儿客户记录],['退款孤儿流水',K.退款孤儿流水]];
  document.getElementById('cards').innerHTML=cs.map(c=>'<div class="card"><div class="k">'+c[0]+'</div><div class="v">'+c[1]+'</div></div>').join('');
- ['img1','img2','img3','img4'].forEach(k=>document.getElementById(k).src=D.images[k.replace('img','图')+'_'+({'img1':'按质量维度得分对比','img2':'按表记录数与问题数对比','img3':'规则命中数','img4':'权重敏感性'}[k])+'.png']);
+ ['img1','img2','img3','img4'].forEach(k=>{const n=k.replace('img','图')+'_'+({'img1':'按质量维度得分对比','img2':'按表记录数与问题数对比','img3':'规则命中数','img4':'权重敏感性'}[k]);document.getElementById(k).src=D.images[n]||D.images[n+'.png']||''});
  document.getElementById('cap1').textContent=caps['图1_按质量维度得分对比'];
  document.getElementById('cap2').textContent=caps['图2_按表记录数与问题数对比'];
  const ts=[...new Set(D.dictionary.map(r=>r['表名']))];
