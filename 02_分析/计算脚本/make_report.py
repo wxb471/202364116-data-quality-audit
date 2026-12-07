@@ -220,7 +220,7 @@ sec("附录　交付物索引与复现", [
         ["S3 第三步", "v2工具与目录、39字段字典、报告、演示视频、AI纠错记录", "index.html、数据字典_v2.csv、04_报告/、05_演示/、AI纠错记录.md"],
     ]),
     p("复现命令：在仓库根目录依次执行 python 01_数据/清洗脚本/clean_orders.py、python 02_分析/计算脚本/quality_audit.py、python 02_分析/计算脚本/make_visuals.py、python 02_分析/计算脚本/make_code_shots.py、python 02_分析/计算脚本/make_handwork.py、python 02_分析/计算脚本/make_reconcile.py、python 02_分析/计算脚本/make_report.py。所有脚本使用相对路径，无硬编码绝对路径；原始CSV只读，清洗结果另存。"),
-    p("数据合规声明：本报告使用的全部数据均为课程提供的模拟脱敏数据，仅用于课程分析，不构成投资建议或真实经营结论；公司、客户与商品名称均为虚构，不尝试关联真实个人或外部数据。"),
+    p("数据合规声明：本报告使用的全部数据均为课程提供的模拟脱敏数据，仅用于课程分析，不构成投资建议或真实经营结论；公司、客户与商品名称均为虚构，不尝试关联真实个人或外部数据。全部图表与代码由本人脚本生成，未复制他人成品；所用开源库pandas（BSD-3-Clause）、matplotlib（PSF-based）、numpy（BSD-3-Clause）、python-docx（MIT）、reportlab（BSD-3-Clause）均按其许可证使用，来源为各自官方发行渠道。"),
 ])
 
 # 字数统计
