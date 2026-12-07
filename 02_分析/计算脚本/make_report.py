@@ -80,6 +80,7 @@ sec("一、总体介绍", [
     p("字段规模与主题域：商品域8字段、客户域9字段、交易域14字段，合计31字段，与题目《03_字段清单.csv》一致；v2加入退款域6字段与客户新增2字段后为39字段。数据字典采用全部11列（表名、字段名、业务含义、数据类型、是否必填、取值范围或约束、来源系统、责任人、更新频率、敏感级别、判断依据），覆盖“9项属性”要求。个人姓名、手机号与邮箱虽为虚构脱敏数据，仍按“敏感（脱敏）”管理，不尝试识别真实个人。"),
     h2("（三）技术说明"),
     p("核心平台为WorkBuddy（代码生成、批量文件处理、文档生成），配合Python 3.13 + pandas 3.1.2与Excel/WPS。对应课程第5课表格清洗与公式复核、第9课知识库与检索、第13课AI IDE、第14课工程护栏与Hook。成果为单机离线工具与静态报告，不接入真实企业系统，不做权限管理与实时调度；原始CSV只读不修改，清洗结果另存。允许借助AI生成代码，但须自行核对阈值与字段类型，所有数字以提交的工具与计算表为准。"),
+    p("资产目录使用说明：离线版双击03_应用/数据资产目录与质量看板.html，输入学号202364116与姓名王汐冰登录后，顶部卡片显示资产规模、质量分与规则数，下方表格可按主题域筛选31/39个字段与六维规则命中；在线镜像地址为 https://wxb471.github.io/202364116-data-quality-audit/ ，登录凭据与离线版相同。两个版本均为静态页面，数据内嵌不联网、不上传个人信息。"),
 ])
 
 sec("二、数据分析", [
@@ -256,7 +257,7 @@ cover_line("姓    名：王汐冰", 14, align=WD_ALIGN_PARAGRAPH.LEFT)
 cover_line("年    级：23级", 14, align=WD_ALIGN_PARAGRAPH.LEFT)
 cover_line("专业班级：23级大数据（数据管理方向）班", 14, align=WD_ALIGN_PARAGRAPH.LEFT)
 cover_line("学    号：202364116", 14, align=WD_ALIGN_PARAGRAPH.LEFT)
-cover_line("指导教师：　　　　　　　　　　", 14, align=WD_ALIGN_PARAGRAPH.LEFT)
+cover_line("指导教师：孙智广", 14, align=WD_ALIGN_PARAGRAPH.LEFT)
 doc.add_paragraph()
 score = doc.add_table(rows=1, cols=4); score.style = "Table Grid"
 score_head = ["评分标准", "各项标准满分", "学生得分", "总分"]
@@ -405,7 +406,7 @@ cover = [Spacer(1, 30 * mm), Paragraph("2026— 2027学年（1）学期", covs),
                    ParagraphStyle("covn", parent=covs, fontName="SIMHEI", fontSize=15, leading=26)),
          Spacer(1, 18 * mm)]
 for line in ["姓    名：王汐冰", "年    级：23级", "专业班级：23级大数据（数据管理方向）班",
-             "学    号：202364116", "指导教师：　　　　　　　　　　"]:
+             "学    号：202364116", "指导教师：孙智广"]:
     cover.append(Paragraph(line, ParagraphStyle("covl", parent=covs, fontSize=14, leading=26,
                                                 alignment=0, firstLineIndent=20)))
 cover.append(Spacer(1, 12 * mm))
