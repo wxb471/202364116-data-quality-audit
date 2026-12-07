@@ -11,12 +11,15 @@
 GitHub仓库：https://github.com/wxb471/202364116-data-quality-audit
 在线演示（GitHub Pages）：https://wxb471.github.io/202364116-data-quality-audit/
 登录账号：学号 202364116，姓名 王汐冰（页面内直接输入，无服务端）
-源码位置：02_分析/计算脚本/（quality_audit.py、make_visuals.py、make_handwork.py、make_report.py、make_video.py）
-一键复现：python 02_分析/计算脚本/quality_audit.py
+源码位置：01_数据/清洗脚本/clean_orders.py；02_分析/计算脚本/（quality_audit.py、
+          make_visuals.py、make_handwork.py、make_reconcile.py、make_report.py、make_video.py）
+一键复现：按顺序执行 7 步（详见 README 第2.1节），核心数字只需执行：
+          python 01_数据/清洗脚本/clean_orders.py
+          python 02_分析/计算脚本/quality_audit.py
 
 三、过程材料（06_过程/）
 手算稿：人工问题台账43行 + Excel公式版 + 截图
-对账表：机器人工对账表 + 差异明细
+对账表：三方对账表（手算/工具/报告）+ 逐行定位明细14条 + 差异明细
 决策日志：9条；澄清单：8项；变更响应：v1/v2差异与被推翻结论
 AI纠错记录：5处；AI使用记录：8个环节
 
